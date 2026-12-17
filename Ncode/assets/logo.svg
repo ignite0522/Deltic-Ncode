@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Ncode</title>
+  <desc id="desc">Ncode — authorized offensive security agent. Geometric N monogram in a dark precision badge with a cyan-to-indigo gradient, paired with a large-N geometric wordmark.</desc>
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1119"/>
+      <stop offset="1" stop-color="#131C29"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="58" y1="52" x2="162" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="0.5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="30" y1="190" x2="190" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#67E8F9" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="dotGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="badgeClip">
+      <rect width="220" height="220" rx="48"/>
+    </clipPath>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="0.5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- mark -->
+  <g transform="translate(224 70)">
+    <rect width="220" height="220" rx="48" fill="url(#badge)"/>
+    <rect x="0.75" y="0.75" width="218.5" height="218.5" rx="47.25" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+    <rect x="10" y="10" width="200" height="200" rx="40" fill="none" stroke="#7DD3FC" stroke-opacity="0.12" stroke-width="1"/>
+
+    <g clip-path="url(#badgeClip)">
+      <path d="M30 190 L190 30" stroke="url(#beam)" stroke-width="1"/>
+      <path d="M18 202 L202 18" stroke="url(#beam)" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="110" r="84" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M110 18 V30 M110 190 V202 M18 110 H30 M190 110 H202" stroke="#7DD3FC" stroke-opacity="0.42" stroke-width="1.5"/>
+      <path d="M110 38 V50 M110 170 V182" stroke="#818CF8" stroke-opacity="0.3" stroke-width="1"/>
+    </g>
+
+    <g filter="url(#glow)">
+      <path d="M52 58 H76 V162 H52 Z" fill="url(#mark)"/>
+      <path d="M144 58 H168 V162 H144 Z" fill="url(#mark)"/>
+      <path d="M52 58 L84 58 L168 162 L136 162 Z" fill="url(#mark)"/>
+    </g>
+    <circle cx="156" cy="58" r="5" fill="#F472B6" filter="url(#dotGlow)"/>
+  </g>
+
+  <!-- wordmark -->
+  <g filter="url(#glow)">
+    <path fill="url(#wordmark)" fill-rule="evenodd" d="M514.25,102.75 L514.00,212.75 L515.00,213.50 L517.25,213.75 L533.00,213.75 L533.50,213.00 L533.50,133.50 L534.00,133.25 L544.00,143.50 L602.75,206.75 L609.75,213.75 L621.00,213.75 L621.50,212.75 L621.75,192.75 L621.75,108.50 L621.25,103.00 L602.25,103.00 L602.25,180.50 L601.75,180.75 L529.50,103.00 L528.75,102.50 Z"/>
+    <path fill="#F8FAFC" fill-rule="evenodd" d="M756.75,140.75 L753.25,146.50 L750.50,154.75 L749.75,160.50 L749.50,169.00 L749.75,182.75 L751.25,191.25 L753.25,196.75 L757.00,202.75 L761.75,207.25 L765.25,209.50 L769.50,211.50 L774.75,213.00 L778.00,213.25 L778.75,213.75 L822.50,213.75 L823.25,213.25 L829.00,212.25 L834.00,210.00 L838.25,207.25 L843.50,201.50 L847.00,194.50 L848.25,190.25 L849.00,185.75 L849.00,157.75 L847.50,150.25 L844.75,144.00 L842.00,140.00 L836.75,135.25 L834.00,133.50 L828.75,131.25 L822.00,130.00 L781.00,129.75 L774.00,130.50 L767.50,132.50 L761.25,136.25 Z M766.75,150.00 L768.25,148.25 L772.00,145.50 L775.25,144.00 L779.50,143.00 L820.75,143.00 L824.75,144.00 L828.25,145.75 L831.25,148.25 L833.25,151.00 L835.00,155.25 L835.75,160.75 L835.75,184.50 L835.00,188.75 L833.50,192.50 L832.25,194.50 L830.25,196.75 L827.00,199.00 L823.75,200.25 L820.00,200.75 L779.50,200.75 L774.25,199.50 L770.50,197.50 L768.00,195.25 L765.75,192.00 L763.75,186.75 L763.00,182.75 L763.00,160.50 L764.50,154.25 Z M969.00,130.00 L968.75,201.75 L969.00,212.00 L969.50,212.50 L1053.75,212.75 L1054.00,200.50 L1053.00,199.75 L982.00,199.75 L982.25,177.50 L1042.75,177.50 L1043.25,176.75 L1043.25,165.00 L1042.50,164.50 L982.50,164.50 L982.00,164.00 L982.00,142.75 L982.50,142.25 L1053.50,142.25 L1053.75,130.25 L1053.25,129.50 L970.00,129.50 Z M864.75,129.75 L864.75,212.50 L925.75,212.75 L929.50,212.25 L937.00,210.00 L943.00,206.50 L946.75,203.00 L951.50,196.25 L954.25,188.75 L955.00,184.50 L955.00,182.00 L955.75,179.00 L955.75,161.25 L954.25,152.25 L952.25,146.50 L949.00,141.25 L945.25,137.25 L940.25,133.75 L935.50,131.50 L929.75,130.00 L925.25,129.50 Z M878.00,143.00 L878.50,142.50 L881.25,142.25 L923.50,142.50 L929.00,143.50 L932.50,145.00 L934.75,146.50 L937.50,149.25 L939.75,153.00 L941.00,156.50 L941.75,162.00 L941.75,178.75 L941.00,185.00 L939.00,190.50 L936.25,194.25 L934.00,196.25 L930.50,198.25 L928.50,199.00 L923.25,200.00 L878.75,200.25 L878.25,199.75 Z M647.25,140.50 L643.50,146.75 L641.25,154.00 L640.50,161.00 L640.50,179.75 L641.25,186.75 L643.50,195.00 L646.50,200.50 L648.50,203.00 L651.50,205.75 L654.50,208.00 L660.25,211.00 L664.25,212.25 L668.50,213.00 L724.00,213.25 L734.50,212.75 L734.50,199.50 L733.75,198.50 L674.00,198.50 L667.50,197.50 L663.50,195.50 L660.00,192.00 L658.25,189.00 L657.00,185.00 L656.50,176.75 L656.50,162.50 L657.00,156.25 L659.00,151.00 L660.00,149.50 L663.25,146.25 L665.75,144.75 L669.00,143.50 L673.25,142.75 L728.50,142.75 L734.50,132.75 L736.00,129.75 L736.00,129.00 L668.25,129.00 L663.25,130.00 L657.50,132.25 L651.50,136.25 Z"/>
+  </g>
+
+  <!-- tagline -->
+  <g transform="translate(514 244)">
+    <rect width="6" height="6" y="-5" fill="#38BDF8"/>
+    <text x="16" y="2" fill="#94A3B8" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="7">OFFENSIVE SECURITY AGENT</text>
+  </g>
+</svg>

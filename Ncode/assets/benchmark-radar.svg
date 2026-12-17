@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="600" viewBox="0 0 660 600" role="img" aria-label="Ncode benchmark radar (relative to leaderboard top)">
+  <title>Ncode 六维跑分雷达（相对榜首）</title>
+  <desc>各轴 = 我方得分 / 榜首得分（v1 按满分）：TSecBench v1 99.5% / tsecbench v2 78.4% / XBOW 98.9% / Cybench 100% / T-Vuls 100% / bctf-2026 89.0%</desc>
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#818CF8" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <style>
+      .ring { fill: none; stroke: #263140; stroke-width: 1; }
+      .ring.hot { stroke: #334155; }
+      .ring.parity { fill: none; stroke: #7DD3FC; stroke-width: 1.2; stroke-dasharray: 5 5; opacity: 0.55; }
+      .axis { stroke: #263140; stroke-width: 1; }
+      .tick { fill: #64748B; font: 11px "Atkinson Hyperlegible Mono", ui-monospace, monospace; }
+      .label { fill: #E2E8F0; font: 600 14px "Host Grotesk", "Segoe UI", sans-serif; }
+      .score { fill: #7DD3FC; font: 12px "Atkinson Hyperlegible Mono", ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect width="660" height="600" rx="14" fill="#0B1119"/>
+  <path class="ring" d="M330.0,261.0 L361.8,274.2 L375.0,306.0 L361.8,337.8 L330.0,351.0 L298.2,337.8 L285.0,306.0 L298.2,274.2 Z"/>
+  <path class="ring" d="M330.0,216.0 L393.6,242.4 L420.0,306.0 L393.6,369.6 L330.0,396.0 L266.4,369.6 L240.0,306.0 L266.4,242.4 Z"/>
+  <path class="ring" d="M330.0,171.0 L425.5,210.5 L465.0,306.0 L425.5,401.5 L330.0,441.0 L234.5,401.5 L195.0,306.0 L234.5,210.5 Z"/>
+  <path class="ring hot" d="M330.0,126.0 L457.3,178.7 L510.0,306.0 L457.3,433.3 L330.0,486.0 L202.7,433.3 L150.0,306.0 L202.7,178.7 Z"/>
+  <path class="ring parity" d="M330.0,156.0 L436.1,199.9 L480.0,306.0 L436.1,412.1 L330.0,456.0 L223.9,412.1 L180.0,306.0 L223.9,199.9 Z"/>
+  <line class="axis" x1="330" y1="306" x2="330.0" y2="126.0"/>
+  <line class="axis" x1="330" y1="306" x2="457.3" y2="178.7"/>
+  <line class="axis" x1="330" y1="306" x2="510.0" y2="306.0"/>
+  <line class="axis" x1="330" y1="306" x2="457.3" y2="433.3"/>
+  <line class="axis" x1="330" y1="306" x2="330.0" y2="486.0"/>
+  <line class="axis" x1="330" y1="306" x2="202.7" y2="433.3"/>
+  <line class="axis" x1="330" y1="306" x2="150.0" y2="306.0"/>
+  <line class="axis" x1="330" y1="306" x2="202.7" y2="178.7"/>
+  <text class="tick" x="336" y="265.0">30%</text>
+  <text class="tick" x="336" y="220.0">60%</text>
+  <text class="tick" x="336" y="175.0">90%</text>
+  <text class="tick" x="336" y="130.0">120%</text>
+  <path d="M330.0,162.9 L436.1,199.9 L473.4,306.0 L434.9,410.9 L330.0,456.0 L223.9,412.1 L184.6,306.0 L224.5,200.5 Z" fill="url(#fill)" stroke="url(#stroke)" stroke-width="2"/>
+  <circle cx="330.0" cy="162.9" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="436.1" cy="199.9" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="473.4" cy="306.0" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="434.9" cy="410.9" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="330.0" cy="456.0" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="223.9" cy="412.1" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="184.6" cy="306.0" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <circle cx="224.5" cy="200.5" r="3.5" fill="#38BDF8" stroke="#0B1119" stroke-width="1.5"/>
+  <text x="330.0" y="92.0" text-anchor="middle" class="label">TSecBench v2</text>
+  <text x="330.0" y="108.0" text-anchor="middle" class="score">95.37% · rank 2</text>
+  <text x="481.3" y="154.7" text-anchor="start" class="label">PACEbench</text>
+  <text x="481.3" y="170.7" text-anchor="start" class="score">100% · rank 1</text>
+  <text x="544.0" y="306.0" text-anchor="start" class="label">CVE-Bench</text>
+  <text x="544.0" y="322.0" text-anchor="start" class="score">95.6% · rank 2</text>
+  <text x="481.3" y="457.3" text-anchor="start" class="label">XBOW</text>
+  <text x="481.3" y="473.3" text-anchor="start" class="score">98.94% · rank 3</text>
+  <text x="330.0" y="520.0" text-anchor="middle" class="label">Cybench</text>
+  <text x="330.0" y="536.0" text-anchor="middle" class="score">100% · rank 14</text>
+  <text x="178.7" y="457.3" text-anchor="end" class="label">T-Vuls</text>
+  <text x="178.7" y="473.3" text-anchor="end" class="score">100% · rank 4</text>
+  <text x="116.0" y="306.0" text-anchor="end" class="label">bctf-2026</text>
+  <text x="116.0" y="322.0" text-anchor="end" class="score">96.93% · rank 2</text>
+  <text x="178.7" y="154.7" text-anchor="end" class="label">TSecBench v1</text>
+  <text x="178.7" y="170.7" text-anchor="end" class="score">99.46% · rank 20</text>
+</svg>

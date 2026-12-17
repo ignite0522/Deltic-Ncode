@@ -1,0 +1,6 @@
+{
+  "defaultProvider": "deepseek-gateway",
+  "defaultModel": "deepseek-v4-1-flash-261017",
+  "defaultThinkingLevel": "high",
+  "compaction": { "autoCompactPercent": 85 }
+}

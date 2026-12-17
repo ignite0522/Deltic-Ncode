@@ -1,0 +1,70 @@
+# 大件/外部仓库与可重建产物
+refs/
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+
+# 运行时留痕/审计日志（ncode tool_result 全量记录）
+ncode-log/
+ncode-briefs/
+ncode-workspaces/
+ncode.db
+ncode.db-shm
+ncode.db-wal
+
+# 密钥/令牌（token 只经 env 注入，绝不入库）
+bin/tsec_benchmark.local.json
+
+# pi 本机认证/模型缓存（运行时生成，不入库）
+bin/agent/auth.json
+bin/agent/models-store.json
+
+# 托管镜像构建产物
+docker/_context/
+docker/_context_data/
+ncode-agent.tar.gz
+ncode-agent-*.tar.gz
+
+# 项目级配置（密钥，勿提交；模板见 ncode.config.example.json）
+/ncode.config.json
+/scope.json
+
+# 发行资产：目录骨架/README/示例入库，批量资产忽略（见 README「发行资产与目录结构」）
+/knowledge/**
+!/knowledge/README.md
+!/knowledge/*/
+!/knowledge/*/README.md
+!/knowledge/*/sample*
+!/knowledge/fingerprint/fingerprints.jsonl
+/tools/**
+!/tools/README.md
+!/tools/*/
+!/tools/*/README.md
+!/tools/*/sample*
+bin/claude/
+bin/ncode-tunnel/
+bin/ncode-briefs/
+bin/pi
+bin/pi.exe
+bin/pi-linux
+bin/pi.new.exe
+bin/rg.exe
+bin/fd.exe
+bin/photon_rs_bg.wasm
+bin/ncode.db*
+docker/jdk8.tar.gz
+docker/php-static/
+docker/postgres/
+
+# 运行时产物 / 开发侧
+/report/
+/.claude/
+__pycache__/
+*.pyc
+
+# 第三方派生数据（fingerprint 规则已入库 knowledge/fingerprint/fingerprints.jsonl）
+extension/rules/
+
+# GitHub 快照导出临时产物
+/_export/

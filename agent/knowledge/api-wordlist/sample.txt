@@ -1,0 +1,5 @@
+/api/v1/users
+/api/v1/tokens
+/api/v1/config
+/actuator
+/swagger-ui.html

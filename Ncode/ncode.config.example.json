@@ -1,0 +1,22 @@
+{
+	"prompt_profile": "real",
+	"proxy": "",
+	"tool_budget": {
+		"calls": 200,
+		"grace": 10
+	},
+	"workers": {
+		"backend": "claude",
+		"claude": {
+			"base_url": "",
+			"auth_token": "",
+			"model": ""
+		}
+	},
+	"apis": {
+		"fofa": { "email": "your-fofa-email", "key": "your-fofa-key" },
+		"hunter": { "key": "your-hunter-key" },
+		"quake": { "key": "your-quake-key" },
+		"github": "your-github-token"
+	}
+}

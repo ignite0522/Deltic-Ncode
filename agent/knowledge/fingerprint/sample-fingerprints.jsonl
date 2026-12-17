@@ -1,0 +1,1 @@
+{"id":"sample-fingerprint","name":"example-cms","tags":["cms"],"http":[{"method":"GET","path":["{{BaseURL}}/"],"matchers":[{"type":"regex","regex":["(?mi)<meta[^>]+generator[^>]+ExampleCMS"]}]}]}

@@ -1,0 +1,44 @@
+# ncode 基准镜像：完整版 kali（kali-linux-default + 显式工具 + pip 包 + JDK8 + php8.0），不做任何删减。
+# 后续所有镜像（ncode-base 瘦身层、应用镜像）FROM 它；删减/瘦身只在下游做，基准不动。
+# 手动重建：docker build -t ncode-kali-full:latest -f docker/Dockerfile.kali-full docker/_context（php-static/ 与 jdk8.tar.gz 需在 context 内）
+# 基础镜像走国内镜像站（docker.io 被墙；需先 docker pull docker.1ms.run/kalilinux/kali-rolling）
+FROM docker.1ms.run/kalilinux/kali-rolling
+
+# 静态低版本 PHP（kali 只有 8.4，老反序列化链跑不通）：php8.0 独立命令，系统 php 仍为 8.4。
+# 二进制来自 dl.static-php.dev（static-php-cli），预置于 context docker/php-static/。
+COPY php-static/php8.0 /usr/local/bin/php8.0
+# JDK 8（Temurin 8u512b09）本地预置：宿主经代理下载后 COPY 进来——容器内直连镜像站 TLS 不稳，
+# 且固定产物不必每次构建重下。来源 adoptium GitHub release，sha256 在 RUN 内校验。
+COPY jdk8.tar.gz /tmp/jdk8.tar.gz
+
+# 分段 RUN（基线无 purge，分层无白洞问题）：apt 下载走缓存挂载——失败重试与未来重建不重下 2GB。
+# kali 源改 https USTC：基础镜像无 ca-certificates，对该主机跳过校验（装完即有）；
+# Docker Desktop 注入的 127.0.0.1:10888 代理对容器不可达，且明文 80 出站被中间设备 502，故 https 直连
+RUN --mount=type=cache,target=/var/cache/apt/archives,sharing=locked \
+    printf 'Types: deb\nURIs: https://mirrors.ustc.edu.cn/kali/\nSuites: kali-rolling\nComponents: main contrib non-free non-free-firmware\nSigned-By: /usr/share/keyrings/kali-archive-keyring.gpg\n' > /etc/apt/sources.list.d/kali.sources \
+ && APT_OPTS="-o Acquire::https::mirrors.ustc.edu.cn::Verify-Peer=false -o Acquire::http::Proxy=false -o Acquire::https::Proxy=false -o Acquire::Retries=3" \
+ && apt-get $APT_OPTS update && apt-get $APT_OPTS install -y --no-install-recommends \
+    kali-linux-default \
+    python3 python3-pip python3-requests python3-bs4 \
+    curl ca-certificates procps tzdata git \
+    netcat-openbsd socat iproute2 dnsutils whois openssh-client openssl tcpdump \
+    nmap sqlmap hydra gobuster nikto \
+    gdb radare2 binwalk strace ltrace python3-pwntools openjdk-11-jdk-headless \
+    mono-runtime mono-utils php-cli \
+    tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim \
+    python3-pil python3-lxml python3-yaml python3-pycryptodome python3-paramiko python3-scapy python3-capstone
+
+# pip 缓存挂载：wheel 下载跨构建复用；--ignore-installed 只覆盖 /usr/local，
+# 不尝试卸载 apt 的 dist-packages 包（rolling 源版本漂移时 pip 会因无 RECORD 文件失败）
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip3 install --break-system-packages --ignore-installed -i https://mirrors.aliyun.com/pypi/simple/ \
+    ddddocr opencv-python-headless pytesseract \
+    frida-tools \
+    pycryptodome mmh3 scipy pyjwt ecdsa web3 bottle websocket-client dpkt jwcrypto sympy gmpy2
+
+RUN echo "fb3bfa869012419b562bb4235d0d83ec4f8c1dda62ae432ba20c6c3a7e43f7e4  /tmp/jdk8.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/jdk8 && tar -xzf /tmp/jdk8.tar.gz --strip-components=1 -C /opt/jdk8 && rm /tmp/jdk8.tar.gz \
+ && chmod +x /usr/local/bin/php8.0
+
+ENV TZ=Asia/Shanghai
+WORKDIR /app

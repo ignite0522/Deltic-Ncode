@@ -1,0 +1,28 @@
+# build products
+agent/pi
+**/dist/
+**/.bun-build
+**/*.bun-build
+**/node_modules/
+
+# runtime state
+.evolve-state.json
+*.db
+*.db-*
+runs/
+sessions/
+*.log
+agent/result.json
+agent/pi-run.log
+
+# credentials and local configuration
+.env
+.env.*
+!.env.example
+/agent/agent/models.json
+.ctfy/
+
+# OS / editor
+.DS_Store
+__pycache__/
+*.pyc

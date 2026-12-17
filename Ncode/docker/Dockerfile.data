@@ -1,0 +1,16 @@
+# 数据基镜像：knowledge/tools/skills/PostgreSQL 等大而不常变的层。
+# 只在知识库或工具变更时重建（build_hosted_image.py --rebuild-data）；应用镜像 FROM 本镜像。
+FROM ncode-base:latest
+
+COPY knowledge /app/knowledge
+COPY tools /app/tools
+COPY .claude /app/.claude
+COPY postgres/ /tmp/pg-jars/
+RUN echo "3d4bdb64d4bb0a8757f1efacfed3994aa4a0a37002d5222d7be6c3ddea95e474  /tmp/pg-jars/pg96.jar" | sha256sum -c - \
+    && echo "f50ddff3308a65e2423ecfd94aefc200d7fe7e2a24d45c6aadb0a6cfbe9284c4  /tmp/pg-jars/pg12.jar" | sha256sum -c - \
+    && unzip -q /tmp/pg-jars/pg96.jar -d /tmp/pg96x && python3 -c "import tarfile,glob;tarfile.open(glob.glob('/tmp/pg96x/*.txz')[0]).extractall('/opt/pg96')" \
+    && unzip -q /tmp/pg-jars/pg12.jar -d /tmp/pg12x && python3 -c "import tarfile,glob;tarfile.open(glob.glob('/tmp/pg12x/*.txz')[0]).extractall('/opt/pg12')" \
+    && chmod +x /opt/pg96/bin/* /opt/pg12/bin/* \
+    && rm -rf /tmp/pg-jars /tmp/pg96x /tmp/pg12x \
+    && printf '#!/bin/sh\n# 用法: pg-local 96|12 [端口] —— 以 postgres 用户在 127.0.0.1 起本地实例（trust 认证）\ncase "$1" in\n  96) BIN=/opt/pg96/bin; PORT=${2:-5496} ;;\n  12) BIN=/opt/pg12/bin; PORT=${2:-5412} ;;\n  *) echo "usage: pg-local 96|12 [port]"; exit 1 ;;\nesac\nDATA=/tmp/pg-$1data\nmkdir -p "$DATA" && chown postgres:postgres "$DATA"\n[ -f "$DATA/PG_VERSION" ] || runuser -u postgres -- "$BIN/initdb" -D "$DATA" -A trust -U postgres -E UTF8 --locale=C >/dev/null || exit 1\nrunuser -u postgres -- "$BIN/pg_ctl" -D "$DATA" -o "-p $PORT -k /tmp" -l "$DATA/server.log" start\necho "PostgreSQL $1 @ 127.0.0.1:$PORT user=postgres trust; log: $DATA/server.log"\n' > /usr/local/bin/pg-local \
+    && chmod +x /usr/local/bin/pg-local

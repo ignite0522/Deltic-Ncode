@@ -1,0 +1,11 @@
+{
+  "defaultProvider": "deepseek-gateway",
+  "defaultModel": "deepseek-flash",
+  "defaultThinkingLevel": "high",
+  "compaction": {
+    "autoCompactPercent": 85
+  },
+  "workers": {
+    "backend": "claude"
+  }
+}

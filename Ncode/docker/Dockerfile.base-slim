@@ -1,0 +1,31 @@
+# 瘦身基准镜像：kali-rolling 但不装 kali-linux-default 巨型元包，只保留 Ncode 明确使用的工具。
+# 目标：raw ~4-5GB / gzip ~1.5-2GB，满足平台 3GB 上传限制。
+# 手动重建：python3 scripts/build_hosted_image.py --backend=pi --tag=<t> --slim-base
+FROM docker.1ms.run/kalilinux/kali-rolling
+
+COPY php-static/php8.0 /usr/local/bin/php8.0
+COPY jdk8.tar.gz /tmp/jdk8.tar.gz
+
+RUN --mount=type=cache,target=/var/cache/apt/archives,sharing=locked \
+    printf 'Types: deb\nURIs: https://mirrors.ustc.edu.cn/kali/\nSuites: kali-rolling\nComponents: main contrib non-free non-free-firmware\nSigned-By: /usr/share/keyrings/kali-archive-keyring.gpg\n' > /etc/apt/sources.list.d/kali.sources \
+ && APT_OPTS="-o Acquire::https::mirrors.ustc.edu.cn::Verify-Peer=false -o Acquire::http::Proxy=false -o Acquire::https::Proxy=false -o Acquire::Retries=3" \
+ && apt-get $APT_OPTS update && apt-get $APT_OPTS install -y --no-install-recommends \
+    python3 python3-pip python3-requests python3-bs4 \
+    curl ca-certificates procps tzdata git \
+    netcat-openbsd socat iproute2 dnsutils whois openssh-client openssl tcpdump \
+    nmap sqlmap hydra gobuster nikto \
+    openjdk-11-jdk-headless mono-runtime mono-utils php-cli \
+    tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim \
+    python3-pil python3-lxml python3-yaml python3-pycryptodome python3-paramiko python3-scapy \
+ && rm -rf /var/lib/apt/lists/* /usr/share/doc/* /usr/share/man/* /usr/share/info/*
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip3 install --break-system-packages --ignore-installed -i https://mirrors.aliyun.com/pypi/simple/ \
+    ddddocr opencv-python-headless pytesseract pycryptodome mmh3 scipy pyjwt ecdsa web3 bottle websocket-client dpkt jwcrypto sympy gmpy2
+
+RUN echo "fb3bfa869012419b562bb4235d0d83ec4f8c1dda62ae032ba20c6c3e7a43f7e4  /tmp/jdk8.tar.gz" | sha256sum -c - \
+ && mkdir -p /opt/jdk8 && tar -xzf /tmp/jdk8.tar.gz --strip-components=1 -C /opt/jdk8 && rm /tmp/jdk8.tar.gz \
+ && chmod +x /usr/local/bin/php8.0
+
+ENV TZ=Asia/Shanghai
+WORKDIR /app

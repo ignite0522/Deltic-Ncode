@@ -1,0 +1,5 @@
+{
+  "prompt_profile": "ctfy",
+  "tool_budget": { "calls": 200, "grace": 10 },
+  "workers": { "backend": "pi" }
+}

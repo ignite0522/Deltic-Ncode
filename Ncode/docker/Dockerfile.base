@@ -1,0 +1,29 @@
+# ncode base 镜像：FROM 基准镜像 ncode-kali-full（完整 kali，见 Dockerfile.kali-full）做瘦身——
+# purge 大件/自带字典包、删字典与文档、补装显式工具。变更率低；
+# 应用镜像 FROM ncode-base:latest 只做 COPY，apt 层不再随应用改动重装。
+# 基准镜像缺失时先建：docker build -t ncode-kali-full:latest -f docker/Dockerfile.kali-full docker/_context
+# 手动重建：docker build -t ncode-base:latest -f docker/Dockerfile.base docker/_context
+FROM ncode-kali-full:latest
+
+# 单层大 RUN：purge/删字典/补装一步到位——每条 RUN 是一层镜像，分层会把 purge 与 rm 的白洞留在底层。
+# 中段先删 lists 再大 purge：无包索引时求解退化为纯删除闭包；带索引时 z3 Solver timed out。
+# dirb/wfuzz/skipfish 只贡献自带字典（提示词已明示其字典路径不可用），整包 purge；
+# john 在补装段显式装回（zip2john 提取链在用），其字典文件必须在所有 apt 操作之后 rm——早删会被后续装包拉回。
+RUN APT_OPTS="-o Acquire::http::Proxy=false -o Acquire::https::Proxy=false -o Acquire::Retries=3" \
+ && apt-get $APT_OPTS update \
+ && apt-get $APT_OPTS purge -y --autoremove metasploit-framework burpsuite wireshark \
+ && rm -rf /var/lib/apt/lists/* \
+ && apt-get $APT_OPTS purge -y --autoremove \
+    exploitdb \
+    powershell powershell-empire gophish coreboot-utils amass peass \
+    mariadb-server mariadb-server-core \
+    openjdk-25-jre-headless libqt5webenginecore5 mesa-libgallium \
+    python3-networkx python3-matplotlib \
+    tshark wireshark-common libwireshark19 \
+    dirb wfuzz skipfish \
+ && apt-get $APT_OPTS update && apt-get $APT_OPTS install -y --no-install-recommends redis-tools mariadb-client hashcat john \
+    gcc make libc6-dev bc tshark wireshark-common apksigner \
+ && rm -rf /usr/share/wordlists /usr/share/john/*.chr /usr/share/john/password.lst /usr/share/john/john.pot /usr/share/doc/* /usr/share/man/* /usr/share/info/* /var/lib/apt/lists/*
+
+ENV TZ=Asia/Shanghai
+WORKDIR /app
