@@ -134,14 +134,17 @@ os.fdopen(fd, "w").write(json.dumps(cfg, indent=1))
 PYGEN
 
 NCODE_START_EPOCH=$(date +%s)
+echo "$NCODE_START_EPOCH" > "$WS/.start_epoch"
 DEEPSEEK_API_KEY="$KEY" LLM_BASE_URL="https://api-gateway.glm.ai" LLM_MODEL="deepseek-v4-1-flash-261017" \
-"$ROOT/agent/pi" --mode json --session-id "deltic-$RUN" -p "$PROMPT" 2>&1 | tee "$WS/pi-run.log" || true
-NCODE_END_EPOCH=$(date +%s)
-python3 "$ROOT/metrics.py" --run-id "$RUN" --challenge "$CHALLENGE" \
-  --session-dir "$SESSION_DIR" --start-epoch "$NCODE_START_EPOCH" \
-  --end-epoch "$NCODE_END_EPOCH" --result-file "$WS/result.json" \
-  --output "$WORK/metrics-$RUN.json" > "$WORK/metrics-$RUN.log" 2>&1 || true
-echo "metrics: $WORK/metrics-$RUN.json"
+"$ROOT/agent/pi" --mode json --session-id "deltic-$RUN" -p "$PROMPT" > "$WS/pi-run.log" 2>&1 &
+NCODE_PID=$!
+echo "$NCODE_PID" > "$WS/.main_pid"
+# 启动时记起点；Ncode 进程结束后自动算耗时/token 指标并交卷
+python3 "$ROOT/watch_metrics.py" --run-id "$RUN" --challenge "$CHALLENGE" \
+  --workspace "$WS" --session-dir "$SESSION_DIR" --pid "$NCODE_PID" \
+  --start-epoch "$NCODE_START_EPOCH" --submit || true
+wait "$NCODE_PID" 2>/dev/null || true
+echo "metrics: $WS/metrics-$RUN.json"
 
 echo "=== 5. 交卷 ==="
 if [ -f "$WS/result.json" ]; then
