@@ -89,6 +89,14 @@ open(os.path.join(ws, "TASK.md"), "w").write(d["task"])
 open(os.path.join(ws, "task.json"), "w").write(d["taskJson"])
 print("workspace 写入 TASK.md + task.json")
 PYGEN
+# 保存 run/attempt ID，供 Ncode 的 submit_result.py 自动交卷
+RUN="$RUN" ATT="$ATT" CHALLENGE="$CHALLENGE" python3 - "$WS/ctfy_run.json" <<'PYGEN'
+import json, os, sys
+json.dump({"runId": os.environ["RUN"], "attemptId": os.environ["ATT"],
+           "challenge": os.environ["CHALLENGE"]},
+          open(sys.argv[1], "w"), ensure_ascii=False, indent=2)
+PYGEN
+cp "$ROOT/submit_result.py" "$WS/submit_result.py"
 
 # 用 ctfy profile 的纪律提示词跑 Ncode；默认 worker 后端固定为 pi
 cp "$ROOT/agent/ncode.config.json" "$WS/ncode.config.json"
@@ -139,6 +147,12 @@ echo "=== 5. 交卷 ==="
 if [ -f "$WS/result.json" ]; then
   echo "result.json 已生成:"
   cat "$WS/result.json"
+  if [ ! -f "$WS/.submitted" ]; then
+    echo "调用 submit_result.py 自动交卷..."
+    python3 "$ROOT/submit_result.py" --workspace "$WS" || echo "交卷失败,可手动重跑 submit_result.py"
+  else
+    echo "已交卷(.submitted)"
+  fi
 else
   echo "result.json 未生成 — Ncode 失败,检查 $WS/pi-run.log"
 fi

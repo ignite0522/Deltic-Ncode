@@ -116,7 +116,7 @@ $(cat 纪律提示词)"
 
 **坑**：
 - 本地跑用 **macOS arm64 引擎**（`Ncode/pi/packages/coding-agent/dist/pi`）；linux-x64 那份只给平台镜像用，Mac 上会报 `cannot execute binary file`
-- agent 提示词里必须明确要求：把答案写进 `/workspace/result.json`（格式 `{"answers":{"q1":"..."}}`，key 与 task.json 的 question id 一致），并**每得到一个答案就立即写**（不是最后才写）
+- agent 提示词里必须明确要求：把答案写进 `/workspace/result.json`（格式 `{"q1":"..."}`，key 与 task.json 的 question id 一致），并**每得到一个答案就立即写**（不是最后才写）
 - 靶机目标写的是 `tcp://acme.test:8080` 这类**域名+端口**，agent 用 curl/http 时记得带 `--noproxy '*'`（别让请求走本机代理）
 
 ---
