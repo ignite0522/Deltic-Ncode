@@ -20,6 +20,9 @@ agent/pi-run.log
 .env.*
 !.env.example
 /agent/agent/models.json
+/agent/agent/auth.json
+/agent/agent/models-store.json
+/run-local/
 .ctfy/
 
 # OS / editor

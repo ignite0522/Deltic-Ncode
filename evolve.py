@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import urllib.request
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -87,6 +88,56 @@ def improvement_dict(practice) -> dict | None:
         return None
 
 
+def _ctfy_token() -> str:
+    tok = os.environ.get("CTFY_TOKEN", "")
+    if tok:
+        return tok
+    try:
+        for line in (Path.home() / ".config/ctfy/env").read_text().splitlines():
+            if line.startswith("CTFY_TOKEN="):
+                return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return ""
+
+
+def runtime_metrics(practice) -> dict:
+    """Wall time and model-token consumption for this practice, recorded per round."""
+    metrics: dict = {}
+    try:
+        res = practice.result
+        if res.duration is not None:
+            metrics["duration_seconds"] = round(res.duration.total_seconds(), 2)
+            metrics["duration_minutes"] = round(res.duration.total_seconds() / 60, 2)
+        metrics["usd"] = float(res.usd) if res.usd is not None else None
+    except Exception:
+        pass
+    try:
+        run_id = practice.result.run_id
+        token = _ctfy_token()
+        url = os.environ.get("CTFY_URL", "https://v2.ctfy.io").rstrip("/") + f"/v1/runs/{run_id}"
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        r = data.get("run") or data
+        tok = r.get("tokens")
+        try:
+            tok = int(tok) if tok not in (None, "") else None
+        except (TypeError, ValueError):
+            pass
+        metrics.update({
+            "tokens_total": tok,
+            "created_at": r.get("createdAt"),
+            "finished_at": r.get("finishedAt"),
+            "attempts": r.get("attempts"),
+            "finished_attempts": r.get("finishedAttempts"),
+        })
+    except Exception:
+        pass
+    return metrics
+
+
 def record_result(state: dict, practice, candidate_commit: str, candidate_tag: str,
                   feedback_dir: Path | None, verdict: str) -> None:
     HISTORY_DIR.mkdir(exist_ok=True)
@@ -100,6 +151,7 @@ def record_result(state: dict, practice, candidate_commit: str, candidate_tag: s
         "verdict": verdict,
         "summary": str(practice),
         "improvement": improvement_dict(practice),
+        "metrics": runtime_metrics(practice),
         "feedback_archive": str(feedback_dir) if feedback_dir else None,
         "recorded_utc": utcnow(),
     }
