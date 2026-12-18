@@ -317,7 +317,8 @@ def run_one(name: str, cid: str, budget_sec: int) -> dict:
         d = wait_ready(run, att)
         vpn = d["vpn"]
         log(f"  [{name}] READY subnet={vpn['subnet']} peer={vpn['peerAddress']}")
-        wg_conf = RUN_LOCAL / f"wg0-ctfy-{name.replace(' ', '_').replace(chr(39), '')}.conf"
+        idx = CHALLENGES.index((name, cid)) + 1
+        wg_conf = RUN_LOCAL / f"wg0-ctfy-{idx:02d}.conf"
         write_wg(wg_conf, priv, vpn)
         wg("up", wg_conf)
         log(f"  [{name}] tunnel up")
