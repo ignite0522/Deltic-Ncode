@@ -25,10 +25,73 @@ import metrics as metrics_mod  # noqa: E402
 RUN_LOCAL = ROOT / "run-local"
 
 
+def _build_node_engine(node_dir: Path) -> bool:
+    """Build the pi engine from the node's own Ncode/ source when asked.
+
+    This is what makes evolution of Ncode/ TS source actually reach the
+    evaluator. Falls back to the main-repo binary if build fails.
+    """
+    import platform
+    pi_root = node_dir / "Ncode" / "pi"
+    pkg = pi_root / "packages" / "coding-agent"
+    if not (pkg / "package.json").exists():
+        return False
+    # locate node_modules (gitignored): node worktree, repo, or sibling Ncode copy
+    nm_candidates = [pi_root / "node_modules", ROOT / "Ncode" / "pi" / "node_modules",
+                     ROOT.parent / "Ncode" / "pi" / "node_modules"]
+    if not (pi_root / "node_modules").exists():
+        for cand in nm_candidates:
+            if cand.exists():
+                try:
+                    os.symlink(str(cand), str(pi_root / "node_modules"))
+                except OSError:
+                    pass
+                break
+    arch = platform.machine().lower()
+    if platform.system() == "Darwin":
+        target = "bun-darwin-arm64" if arch in ("arm64", "aarch64") else "bun-darwin-x64"
+    else:
+        target = "bun-linux-x64"
+    out = node_dir / "agent" / "pi"
+    if out.is_symlink() or out.exists():
+        try:
+            out.unlink()
+        except OSError:
+            return False
+    try:
+        env = os.environ.copy()
+        r = subprocess.run(["npm", "run", "build"], cwd=str(pi_root), env=env,
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            print(f"[eval] npm build failed: {r.stderr[-300:]}", flush=True)
+            return False
+        r = subprocess.run(["bun", "build", "--compile", f"--target={target}",
+                            "--external", "cpu-features", "--external", "cardinal",
+                            "--external", "pg-native", "--external", "*.node",
+                            "--outfile", str(out), "./dist/bun/cli.js"],
+                           cwd=str(pkg), env=env, capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            print(f"[eval] bun build failed: {r.stderr[-300:]}", flush=True)
+            return False
+        os.chmod(out, 0o755)
+        print(f"[eval] built node engine: {out} ({target})", flush=True)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"[eval] node engine build error: {e}", flush=True)
+        return False
+
+
 def prepare_node_runtime(node_dir: Path) -> None:
-    """Make sure the worktree has the local mac pi symlink and model config."""
+    """Make sure the worktree has a pi engine and model config.
+
+    If EVOLUTION_BUILD_PI is not '0', build the engine from node_dir/Ncode source
+    so Ncode source edits are actually evaluated; otherwise symlink main build.
+    """
+    built = False
+    if os.environ.get("EVOLUTION_BUILD_PI", "1") != "0":
+        built = _build_node_engine(node_dir)
     pi_link = node_dir / "agent" / "pi"
-    if not pi_link.exists():
+    if not built and not pi_link.exists():
         if pi_link.is_symlink():
             pi_link.unlink()
         target = ROOT / "agent" / "pi"
