@@ -149,6 +149,8 @@ _SESSION_SIZES: dict[str, int] = {}
 _LAST_AUDIT = 0.0
 _LAST_DEEP = 0.0
 _STALE_SINCE = None
+_CLEAN_LAST = 0.0
+CLEAN_INTERVAL = float(os.environ.get('WATCHDOG_CLEAN_SEC', '3600'))
 AUDIT_SEC = float(os.environ.get("WATCHDOG_AUDIT_SEC", "300"))
 DEEP_SEC = float(os.environ.get("WATCHDOG_DEEP_SEC", "1200"))
 STALL_SEC = float(os.environ.get("WATCHDOG_STALL_SEC", "900"))
@@ -257,6 +259,11 @@ def main() -> int:
             if time.time() - _LAST_AUDIT > AUDIT_SEC:
                 audit_active_leases()
                 platform_health()
+            if time.time() - _CLEAN_LAST > CLEAN_INTERVAL:
+                _CLEAN_LAST = time.time()
+                subprocess.run([sys.executable, str(ROOT / "cleanup_evolve_storage.py"),
+                                "--max-gb", os.environ.get("EVOLVE_STORAGE_MAX_GB", "2")],
+                               cwd=str(ROOT), capture_output=True, timeout=600)
         except Exception as e:  # noqa: BLE001
             log(f"watchdog error: {e}")
         time.sleep(INTERVAL)
