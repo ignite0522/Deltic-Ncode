@@ -100,12 +100,6 @@ def main() -> int:
 
     end_epoch = time.time()
     result_path = ws / "result.json"
-    if result_path.exists():
-        try:
-            # end at the moment the answer file was written, when available
-            end_epoch = min(end_epoch, max(start_epoch, result_path.stat().st_mtime))
-        except OSError:
-            pass
 
     doc = metrics_mod.snapshot(
         args.run_id, args.challenge, Path(args.session_dir),

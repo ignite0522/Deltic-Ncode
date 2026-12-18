@@ -24,6 +24,6 @@
 
 ## 收尾
 
-- result.json 写好后，若工作区存在 `submit_result.py`，执行 `python3 submit_result.py --workspace "$PWD"` 完成平台交卷（成功会生成 `.submitted` 标记）；没有该脚本则按平台契约直接结束。
+- result.json 写好后，只有答案非空时才执行 `python3 submit_result.py --workspace "$PWD"` 交卷；空/占位答案不要交卷，继续解题直到预算或 DEADLINE。没有该脚本则按平台契约直接结束。
 - 交卷成功后即可结束回合；不要为"更优雅"继续消耗预算。
 - 若始终拿不到 flag，也要写入 result.json:知道多少写多少(如 q2 的漏洞类别),q1 留空,并在结束时如实说明。

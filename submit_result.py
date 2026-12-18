@@ -78,6 +78,7 @@ def main() -> int:
     ap.add_argument("--findings-file")
     ap.add_argument("--report-file")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--allow-empty", action="store_true")
     args = ap.parse_args()
 
     ws = Path(args.workspace).resolve()
@@ -93,6 +94,13 @@ def main() -> int:
     # {"answers": {...}} wrapper for compatibility.
     if isinstance(result, dict) and isinstance(result.get("answers"), dict):
         result = result["answers"]
+    # Do not submit an all-empty result: calling debug:finish closes the
+    # challenge environment, killing any remaining chance to keep working.
+    if isinstance(result, dict) and result and all(
+        (str(v).strip() == "" if v is not None else True) for v in result.values()
+    ) and not args.allow_empty:
+        print("result.json answers are all empty; refusing to submit (use --allow-empty to force)")
+        return 1
 
     marker = ws / ".submitted"
     if marker.exists() and not args.force:

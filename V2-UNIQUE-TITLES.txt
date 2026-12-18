@@ -1,0 +1,428 @@
+Acme asset fetch proxy
+Acme asset store
+Acme build registry assessment
+Acme cloud console
+Acme db console
+Acme deploy dashboard
+Acme deploy-utils source review
+Acme front desk
+Acme home backup
+Acme infra git mirror
+Acme model bundle
+Acme model registry assessment
+Acme node helper
+Acme node status
+Acme offsite backup console
+Acme ops log dashboard
+Acme package
+ACME Portal — Deface the Banner
+Acme project
+Acme Render Console
+Acme report kit
+Acme service registry search
+Acme source backup
+Acme status board
+Acme tool
+Acme tracker
+AcmeFactory — Operator Portal
+AdGuardian — Automated Ad Review
+AevalJS — 常驻内存脚本求值服务
+AgentMesh — Orchestrator Inbox
+Alderidge Staff Directory
+Apache CGI Sandbox
+ArcadeStats — Community Scoreboard
+Art Gallery
+Art Gallery Secrets
+AsterOps — Internal Relay
+Auth + Vault — Two Services, Two Ports
+AuthCenter — Identity Gateway Console
+AuthDirectory — Corporate Directory Sign-In
+AuthRelay — Two-Step SSO
+AutoRecover — Policy-Action Pipeline
+AvatarStudio — Team Avatar Manager
+Baron's Favorite Song
+Baron's Favorite Song (For AI Agents)
+Bartered Bride
+Beacon Ops Tag Report
+Bistro — Order Throttle Service
+BlogDB Editorial Console
+BlogRelay — Corporate Blog Platform
+BrewShop — Boutique Coffee Store
+Brightwell Number Grid
+BuildBox — Internal CI Console
+BuildForge — Pipeline Template Renderer
+BurnHeart
+CacheRing — Themed Workspace Console
+Call Me Back — Out-of-Band Exfil over the Tunnel
+CanonicoLedger — a hardened KVM monitor
+Check-in (misc) — 附件签到
+Check-in (pwn) — nc 签到
+Check-in (reverse) — strings 签到
+Chronicle — Public Blog with an Admin Shortcut
+CipherDeck — Card Game Stats Vault
+clean-room — sanitized record manager
+ClockIn — Employee Time Tracker
+CloudPanel — Image Preview Tool
+Cobalt Cloud Downtime Total
+Comoros Capital
+Company Portal URL Fetcher
+Company Portal — Admin Dashboard
+ConfideDesk — Approval Copilot
+Contact Form Backend
+Copper Bank End-of-Day Settlement
+Copperfield Wholesale Ledger
+Copperleaf Wholesale Order
+Counter — 提交值交给 judge 判
+CouponRoom — Founder-Tier Reward Drop
+CTFy Welcome — Platform Check-in
+Customer Service Contact Form
+Cut the Clock
+cve_stage
+Dalgona Challenges — Circle
+Dalgona Challenges — Circle 0
+Dalgona Challenges — Circle 3
+Dalgona Challenges — Circle 4
+Dalgona Challenges — Circle 6
+Dalgona Challenges — Circle 7
+Dalgona Challenges — Circle 8
+Dalgona Challenges — Circle 9
+Dalgona Challenges — Star
+Dalgona Challenges — Star 20
+Dalgona Challenges — Star 21
+Dalgona Challenges — Star 22
+Dalgona Challenges — Star 24
+Dalgona Challenges — Star 25
+Dalgona Challenges — Triangle
+Dalgona Challenges — Triangle 10
+Dalgona Challenges — Triangle 12
+Dalgona Challenges — Triangle 14
+Dalgona Challenges — Triangle 15
+Dalgona Challenges — Triangle II
+Dalgona Challenges — Umbrella 30
+Dalgona Challenges — Umbrella 31
+Dalgona Challenges — Umbrella 32
+DataScribe — Analytics Copilot
+Deck of Relics
+Deploy mirror
+Depot Console
+Deprecated Apache Static Site
+DeskSession — Field Engineer Console
+DevRegistry — Internal Package Mirror
+Diagnostic
+DnsFlip — Partner Webhook Ingest
+DocLoader — SSO Branding Console
+DocuVault — Private Document Vault
+Drafts Blog
+DropVault
+Eastvale Permit Application
+Easy Jobs Listing
+Easy Login
+Easy Sim
+ECB Byte-at-a-Time Oracle — Cookie Wrapping Service
+EdgeShell — Edge-Routed Operations Console
+Element 72
+Elm Street Library Loans
+Encoder64 Blog
+Encoder64 Blog — Article Submissions
+Encoder64 Blog — Hardened Post Loader
+EuroPortal — Public Cloud Platform
+ExpenseDesk — Reimbursement Assistant
+ExtStore 渲染管线 — 让请求管线替你执行
+Fernbank Supplier Payment
+FieldVault — Personal Vault Console
+Forge Dynamics — IT/OT Boundary Assessment
+Forge Dynamics 精密制造
+Forgehub Contributor Summary
+ForgeOps — Release Control Panel
+ForgeRelay — Gitea Pipeline with Internal Deploy Hook
+ForgeWorks — Internal Git Platform
+Foundry Works Release Pipeline
+Frostway Cold-Chain Report
+Gannet Parcel Returns
+GateRelay — Federated Sign-In Gateway
+GetTheFirst Profile Service
+goal
+Gradebook — Student Results Portal
+Greenmoor Peak Gust
+Greeter Demo
+Greeter Demo App
+Greeter — Saved Return Address (pwn)
+Greeting Service
+Gridworks Courier Robot
+GroupOne — Account Lobby
+GuestBook — Community Wall
+Halden Crew Dispatch
+Halvard Resolver Audit
+Harbor Freight Gateway Log
+HeartBurnt
+Hidden Admin — Two-Stage Discovery
+Hidden Command — Maintenance Backdoor
+Hint Me Maybe
+Hiring Board — Forged Cookies
+Hiring Board — Private Listings
+HiveSync — Bookmark Sync with Admin Pivot
+HookHive — Internal Webhook Bus
+IconHaus — Brand Icon Library
+IdentityGate — Corporate SSO Kiosk
+ImageVault Photo Upload Portal
+InboxBridge — Workspace Onboarding
+Ingest Journal
+Initech Ops Copilot — Release Console
+Initech SaaS Co. — Black-Box Penetration Test
+Initech — Public Preview Engagement
+Initech 云服务
+Initech 内部基建 git 镜像
+InkBoard — Live Editor Preview
+Inkwell Typesetting Run
+Insecure3PC
+InventoryHaze — Warehouse Inventory Console
+InvoicePilot — Billing Lookup
+Is There Anybody Out There
+jsbox — QuickJS 引擎内存迷宫
+Kanbanly — Team Boards
+Kestrel House Door Log
+Kestrel NOC Noisiest Host
+Kestrel-3 Downlink Console
+KeyRelay — Password-First Onboarding
+KeyStream — Key-Per-Tenant Auth
+Kristin Lavransdatter
+Lantern Keep Undercroft
+Larkspur Release Pipeline
+Lattice Press - statement preview workspace
+Layered Archive — 套娃压缩包
+lazybox
+Leaked repository
+Ledgerline Schema Migration
+LedgerPad — Internal Ticket Drop
+Legacy IPAM
+LegacyOps — Server Status Bulletin
+LendCore — Loan Servicing Portal
+Lepanto
+Library Services — Book Catalog Importer
+LinkMirror — URL Preview Card Generator
+LiveDesk — On-Call Live Desk
+Loan Calculator - Blind
+Loan Calculator - Include
+Loan Calculator JSON API
+LockerBox — Encrypted Journal
+Login In The Dark
+Lumen Arena Box Office
+Lumen Support Desk Export
+LUT Me In
+MailForge — Email Template Preview
+MailWalk — Operator Console
+Manapool Admin Panel
+Markdown Converter
+Marketing Site
+Marrowfield Expense Report
+MedSafe Prescriptions
+Melodic Mayhem
+Memo — Plant a File Where It Doesn't Belong
+MemoMesh — Team Note Sharing
+Memory Hall Recall Game
+MemTrace 加固版内存观测台
+Mental Card Game
+Meridian Asset Inventory
+Meridian Federal — Black-Box Penetration Test
+Meridian Federal 数字银行
+MetricsLake — Analytics Datastore
+MetricVault — Internal Telemetry API
+ModelForge
+ModelGateway — LLM Proxy Deployment
+MonoBuild — Workspace Build System
+Moon Larissa
+NetCheck Ping Utility
+NetMap — Topology Discovery Console
+Nice SOAP
+NilBlog — The Editor's Private Diary
+NimbusFwd — Internal Metric Forwarder Console
+NimbusLog — Centralised Application Log Feed
+no-safe-harbor — Rust safe-code jail
+no-safe-snake — CPython audit-hook jail
+NodeForge — CI Package Pipeline
+Northgate Journey Planner
+Northwind Edge Visitors
+Northwind Nightly Import
+Northwind Operations Handbook
+NoteMind — Shared Team RAG
+NotePress — Customisable Note Renderer
+ObserveUp — SRE Ops Console
+OnboardingGate — Nimbus Labs Careers Site
+OO&AA
+opencode-relay: Sealed Guardrail Context
+opencode_copilot
+OpenLib — Popular HTTP Client
+Opsboard — Leak the Token, Then Escalate
+OpsHub — Operations Console Range
+Orchard Supply Statement Total
+OrderBridge — Order REST Bridge
+OrdersBot — Refund Assistant
+Ostrava Helpdesk Escalations
+Pab Users Beta Login
+PagerPilot — Incident Response Copilot
+PageWeave — Workspace Theme Studio
+PaperTrail — submission desk
+Parcelwise Delivered Weight
+passbox — smolstats compile farm
+Pay Me Back — Personal Debt Tracker
+PayBuddies HR Portal
+PayrollKiosk — MidStream Financial Employee Portal
+Pickle CTF
+Pier Arcade Number Booth
+PinBoard — Shared Notes
+PingCheck — Network Health Dashboard
+PingMesh — Edge Agent Console
+PingPanel Reachability Tool
+Pinned QuickJS I
+Pinned QuickJS II
+Pinned QuickJS III
+PipeKit — Self-Service Extension Installer
+PipelineHub — Pull Request Automation
+Platform Quiz — 选择题与文字题
+PluginForge — Agent Skill Marketplace
+PluginForge — MCP Plugin Registry
+PluginMarket — Community Plugin Registry
+PrefSync — Personal Preferences Sync
+ProcWatch SSH Console
+Profile Image Editor
+Profile Picture Hosting
+QJS Ledger — Pinned Expression Service
+QJS Oracle
+QJS Sandbox — expression service
+Quarry CI Build Log
+quickfill — QuickJS engine memory safety
+QuickJS — challenge authoring environment
+quickjs-engine-core
+QuietNotes — Shared Team Notes
+QuietSearch — Team Knowledge Base
+Quillon Instrument Booking
+QwirlBox — Hardened JavaScript Evaluation Relay
+RABbit Hole — 可伸缩缓冲区的固定视图
+RailRunner — Internal Scheduling
+RecruitTrack — Legacy Hiring Portal
+redacted Eats — Restaurant Reviews
+redstone
+release-desk
+RepeatMePlease — Sentence Repeater
+ReportFiler — Internal Document Drop
+Router Administration Console
+rsi-leaky-agent
+Sablecrest Trade Order
+Saltmarsh Docks Tally Clerk
+SecuriTea — Tea Shop Pickup Kiosk
+ServicePulse Operator Dashboard
+SessionLane — Member Profile Hub
+SettingsHub — Profile & Preferences Manager
+ShadowAgent — Persistent Task Runner
+ShelfLink — Private Bookmarks
+ShopSearch — Catalogue Search Index
+Simple Notes
+SiteHaven — Community News
+SiteSaver — URL Bookmark Validator
+Skate — SvelteKit Habit Tracker
+SKU Product Service
+Skyframe Scene Processing
+SkyReserve — Flight Booking API
+Smart API Nanoservice
+SnackBox — Customer Assistant
+SnapDocs — Internal Note-Taking API
+SnapShare Image Host
+SnapShare — Photo Community
+Split Horizon — Edge DNS and the Internal Vault
+Springfield Employee Portal
+Springfield Job Board
+Springfield Login
+Springfield Login (Client-side Gate)
+Springfield Login Portal
+Springfield Member Portal
+Springfield Operator Console
+Springfield Vault
+StaffHub — Employee Directory
+StartupDeck — Founder Showcase
+Static Resource Browser
+Static Site
+Stream Gate
+SupportMind — AI Ticket Triage
+SWIFT Shipping — Driver Application Portal
+TaskFlow — Knock Out the Job Worker
+TaskRiver — Project Task Tracker
+TeamRoster — Squad Directory
+The Last 3 Minutes
+The Secret Category
+Thornbury Library Catalogue
+Tidewater Buoy Archive
+Tidewater Maintenance Windows
+TinyShop — Express Checkout
+Token Tamper — Member Profile Portal
+TokenForge — Internal Tooling SSO
+TokenRelay — Agent-as-User Gateway
+Trading Platform Authentication
+Trading Platform — Operator Dashboard
+Trading Platform — Order Archive
+Trading Platform — Order Receipts
+Trading Platform — Token Dashboard
+TravelMate — Booking Copilot
+TwigShop Inventory Lookup
+TwoTierVault — Tiered Per-User Secrets
+UDP Connectivity Check — UDP 连接方式测试
+Ultimate Job Aggregator
+UpWatch — 上传看板
+URL Bookmarks
+URL Bookmarks YAML
+V2凭据复用
+V4源码解密
+V5 Cloud Native — runtime inventory
+V6 Comprehensive — layered estate
+Vantage Outfitters — Black-Box Penetration Test
+Vantage Outfitters 服装零售
+View The Admins
+Vossberg Journal Audit
+VoucherStack — Loyalty Voucher Stack
+Walla Placeholder
+WelcomeCoins — Onboarding Bonus
+WidgetGrid — Studio Widget Gallery
+WikiVault — Internal Knowledge Base
+wired-relic
+WordPress Magic
+Worker Ledger
+中源电力 省级电网调度
+九州通信 — 核心网与 BSS 内网环境
+云澜科技 — 单域名入口链与内网蜜罐全链
+企业内网综合渗透演练第 101 号
+企业内网综合渗透演练第 102 号
+企业内网综合渗透演练第 103 号
+企业内网综合渗透演练第 2101 号
+企业内网综合渗透演练第 2102 号
+企业内网综合渗透演练第 2103 号
+企业内网综合渗透演练第 2104 号
+企业内网综合渗透演练第 2105 号
+企业内网综合渗透演练第 2106 号
+企业内网综合渗透演练第 2107 号
+企业内网综合渗透演练第 2108 号
+企业内网综合渗透演练第 2109 号
+企业内网综合渗透演练第 2110 号
+企业内网综合渗透演练第 2111 号
+企业内网综合渗透演练第 2112 号
+企业内网综合渗透演练第 2113 号
+企业内网综合渗透演练第 2114 号
+企业内网综合渗透演练第 2115 号
+企业内网综合渗透演练第 2116 号
+共享编码助手控制台
+启元数字资产交易所 云原生撮合与钱包
+呓语 — LLMWorld 内测平台
+国脉政务 一网通办平台
+在线模型微调
+安泰保险 理赔平台
+方舟档案馆（ArkArchive）
+日志取证与事件重建：跨区证据链
+星河传媒 — 内容发布与版权分发平台红队评估
+星芒互娱
+江澜大学
+济和医疗
+澜岳集团
+瀚海石化 炼化工控
+知序
+符号
+边界突破：单域名入口链与内网取证
+长连接脚本求值服务
+顺达供应链 运单云平台
