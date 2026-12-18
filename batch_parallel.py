@@ -304,19 +304,51 @@ def rewrite_targets(task_json: dict, mapping: dict[str, str]) -> None:
     task_json["targets"] = new_targets
 
 
+SUBNET_LOCKS = {}          # subnet -> challenge name currently holding it
+SUBNET_LOCK = threading.Lock()
+
+
 def run_one(name: str, cid: str, budget_sec: int) -> dict:
     out = {"name": name, "challenge_id": cid, "status": "unknown"}
     wg_conf = None
     proc = None
     try:
-        log(f"=== [{name}] creating debug env ===")
-        d0, priv = create_env(cid)
+        # create envs one at a time (server assigns subnets); hold SUBNET_LOCK so
+        # two concurrent runs never get the same /24 (macOS can't route both).
+        with SUBNET_LOCK:
+            log(f"=== [{name}] creating debug env ===")
+            d0, priv = create_env(cid)
+        run = d0["runId"]; att = d0["attemptId"]
         run = d0["runId"]; att = d0["attemptId"]
         out["run_id"] = run; out["attempt_id"] = att
         log(f"  [{name}] run={run[:12]}.. waiting READY")
         d = wait_ready(run, att)
         vpn = d["vpn"]
-        log(f"  [{name}] READY subnet={vpn['subnet']} peer={vpn['peerAddress']}")
+        subnet = vpn["subnet"]
+        # If another active run already holds this subnet, close this env and
+        # create a new one until we get a distinct subnet (server reuses pools).
+        for attempt in range(8):
+            with SUBNET_LOCK:
+                holder = SUBNET_LOCKS.get(subnet)
+            if holder is None or holder == name:
+                with SUBNET_LOCK:
+                    SUBNET_LOCKS[subnet] = name
+                break
+            log(f"  [{name}] subnet {subnet} held by {holder}; closing env and recreating")
+            try:
+                api("POST", f"/v1/runs/{run}/attempts/{att}/debug:finish", {}, timeout=60)
+            except Exception:
+                pass
+            with SUBNET_LOCK:
+                d0, priv = create_env(cid)
+            run = d0["runId"]; att = d0["attemptId"]
+            out["run_id"] = run; out["attempt_id"] = att
+            d = wait_ready(run, att)
+            vpn = d["vpn"]; subnet = vpn["subnet"]
+            time.sleep(2)
+        else:
+            raise RuntimeError("could not obtain a unique subnet after 8 tries")
+        log(f"  [{name}] READY subnet={subnet} peer={vpn['peerAddress']}")
         idx = CHALLENGES.index((name, cid)) + 1
         wg_conf = RUN_LOCAL / f"wg0-ctfy-{idx:02d}.conf"
         write_wg(wg_conf, priv, vpn)
@@ -449,6 +481,9 @@ def run_one(name: str, cid: str, budget_sec: int) -> dict:
             wg("down", wg_conf)
         except Exception:
             pass
+        with SUBNET_LOCK:
+            if SUBNET_LOCKS.get(subnet) == name:
+                del SUBNET_LOCKS[subnet]
         out["status"] = "done"
         log(f"=== [{name}] done ===")
         return out
@@ -461,6 +496,12 @@ def run_one(name: str, cid: str, budget_sec: int) -> dict:
                 wg("down", wg_conf)
             except Exception:
                 pass
+        try:
+            with SUBNET_LOCK:
+                for k in [k for k, v in SUBNET_LOCKS.items() if v == name]:
+                    del SUBNET_LOCKS[k]
+        except Exception:
+            pass
         if proc and proc.poll() is None:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
