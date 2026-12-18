@@ -162,14 +162,26 @@ def save_state_entry(entry: dict) -> None:
 
 
 def get_models_key() -> str:
-    d = json.loads((Path.home() / ".pi/agent/models.json").read_text())
-    for v in (d.get("providers") or {}).values():
-        if v.get("apiKey"):
-            return v["apiKey"]
-    raise RuntimeError("no apiKey in ~/.pi/agent/models.json")
+    cands = []
+    ad = os.environ.get("NCODE_AGENT_DIR")
+    if ad:
+        cands.append(Path(ad) / "models.json")
+    cands.append(Path.home() / ".pi/agent/models.json")
+    for p in cands:
+        try:
+            d = json.loads(p.read_text())
+            for v in (d.get("providers") or {}).values():
+                if v.get("apiKey"):
+                    return v["apiKey"]
+        except Exception:
+            continue
+    raise RuntimeError("no apiKey in NCODE_AGENT_DIR/models.json or ~/.pi/agent/models.json")
 
 
 def ensure_models_json() -> None:
+    ad = os.environ.get("NCODE_AGENT_DIR")
+    if ad and (Path(ad) / "models.json").exists():
+        return
     p = ROOT / "agent/agent/models.json"
     if p.exists():
         return
