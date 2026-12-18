@@ -271,12 +271,12 @@ def find_target(subnet: str, port: int, proto: str = "tcp") -> str | None:
         finally:
             s.close()
 
-    for _ in range(6):
+    for _ in range(3):
         with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
             for ip in ex.map(probe, hosts):
                 if ip:
                     return ip
-        time.sleep(3)
+        time.sleep(2)
     return None
 
 
@@ -372,12 +372,17 @@ def run_one(name: str, cid: str, budget_sec: int) -> dict:
         targets = parse_targets(task_json)
         mapping = {}
         for host, port, proto in targets:
+            # A quick scan only confirms the target is already up. The challenge
+            # container can still be provisioning when the env reports READY, so a
+            # miss is not a failure: these debug envs place the challenge host at
+            # the subnet's .2, and Ncode has the whole budget to retry the
+            # connection. Fall back to .2 instead of aborting the run.
             ip = find_target(vpn["subnet"], port, proto)
-            if not ip and proto == "udp":
-                ip = fallback_ip(vpn["subnet"], vpn.get("peerAddress", ""))
-                log(f"  [{name}] udp target {host}:{port} fallback -> {ip}")
             if not ip:
-                raise RuntimeError(f"target {host}:{port} not found on {vpn['subnet']}")
+                ip = fallback_ip(vpn["subnet"], vpn.get("peerAddress", ""))
+                log(f"  [{name}] {host}:{port}({proto}) not up yet; fallback -> {ip} (Ncode will retry)")
+            if not ip:
+                raise RuntimeError(f"no usable host IP on {vpn['subnet']}")
             mapping[host] = ip
             log(f"  [{name}] {host}:{port}({proto}) -> {ip}")
         rewrite_targets(task_json, mapping)
