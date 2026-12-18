@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -134,7 +135,13 @@ def run_evolver_round(parent_id: int | None = None, kind: str = "normal",
                        capture_output=True, timeout=int(os.environ.get("EVOLUTION_AGENT_TIMEOUT", "3600")))
     print("evolver rc:", r.returncode, (r.stderr or r.stdout or "")[-500:])
     # commit worktree changes (without polluting main repo)
-    subprocess.run(["git", "add", "-A"], cwd=str(wt), capture_output=True)
+    ok, hits = guard_generalization(wt)
+    if not ok:
+        eg.set_retrospective(nid, f"泛化门禁拒绝（禁止 WP/题解/具体答案）：{hits}",
+                             f"门禁拒绝：{','.join(hits)[:200]}")
+        eg.archive_node(nid, {"guard": "rejected", "hits": hits})
+        print("generalization guard rejected node:", hits)
+        return nid
     c = subprocess.run(["git", "commit", "-m", f"evolve: node {nid} {summary}"],
                        cwd=str(wt), capture_output=True, text=True)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(wt), capture_output=True, text=True).stdout.strip()
@@ -146,6 +153,76 @@ def run_evolver_round(parent_id: int | None = None, kind: str = "normal",
         evaluate_node(nid, full=False)
     eg.archive_node(nid)
     return nid
+
+
+
+# ---------------------- generalization guard (no WP) ----------------------
+_BANNED_PATTERNS = [
+    r"FLAG\{[0-9a-fA-F]{16,}\}",
+    r"flag\{[0-9a-fA-F]{16,}\}",
+    r"\bacme\.test\b",
+    r"\b10\.250\.\d+\.\d+\b",
+    r"\bwriteup\b",
+    r"\bWP\b",
+]
+
+
+def guard_generalization(wt: Path) -> tuple[bool, list[str]]:
+    """Reject node diffs containing challenge-specific answers/WP/endpoints."""
+    subprocess.run(["git", "add", "-A"], cwd=str(wt), capture_output=True)
+    diff = subprocess.run(["git", "diff", "--cached", "--unified=0"], cwd=str(wt),
+                          capture_output=True, text=True).stdout
+    hits: list[str] = []
+    for pat in _BANNED_PATTERNS:
+        if re.search(pat, diff):
+            hits.append(pat)
+    # challenge names from the evolve catalog (avoid naming a concrete challenge)
+    try:
+        c = sqlite3.connect(eg.RUN_LOCAL / "evolve-loop.db", timeout=10)
+        names = [r[0] for r in c.execute("SELECT name FROM challenges").fetchall()]
+        c.close()
+        for n in names:
+            n = (n or "").strip()
+            if len(n) >= 5 and n.lower() in diff.lower():
+                hits.append(f"challenge-name:{n}")
+    except Exception:
+        pass
+    return (not hits), hits
+
+
+def rollback_node(nid: int, restart: bool = False) -> None:
+    """Switch the main repo to a node's branch/commit (the node is the snapshot)."""
+    node = eg.get_node(nid)
+    if not node:
+        raise SystemExit(f"node {nid} not found")
+    wt = node.get("worktree")
+    commit = node.get("commit_sha")
+    branch = node.get("branch") or ""
+    st = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if st:
+        print("WARNING: main repo has uncommitted changes; commit/stash first before rollback")
+        print(st[:1000])
+        return
+    refs = [x for x in (branch, commit) if x]
+    ok = False
+    for ref in refs:
+        r = subprocess.run(["git", "checkout", ref], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            ok = True; print(f"rolled back main repo to node #{nid} ({ref})"); break
+    if not ok:
+        print(f"could not checkout node #{nid} (branch={branch!r} commit={commit!r}); "
+              f"its worktree is still at {wt}")
+        return
+    if restart:
+        subprocess.run(["pkill", "-f", "auto_evolve.py"], capture_output=True)
+        print("auto_evolve stopped; watchdog will restart it on the rolled-back code")
+
+
+def print_nodes() -> None:
+    for n in eg.list_nodes(limit=200):
+        print(f"#{n['id']:3d} [{n['kind']:6s}/{n.get('branch','')[:24]:24s}] "
+              f"score={n['score']} commit={(n.get('commit_sha') or '')[:8]} "
+              f"{n.get('name') or ''} :: {(n.get('summary') or '')[:80]}")
 
 
 def main() -> int:
@@ -162,6 +239,8 @@ def main() -> int:
     p_eval = sub.add_parser("evaluate"); p_eval.add_argument("node_id", type=int)
     p_eval.add_argument("--full", action="store_true")
     sub.add_parser("archive-all")
+    sub.add_parser("nodes")
+    p_rb = sub.add_parser("rollback"); p_rb.add_argument("node_id", type=int); p_rb.add_argument("--restart", action="store_true")
     p_auto = sub.add_parser("auto")
     p_auto.add_argument("--parent", type=int)
     p_auto.add_argument("--kind", default="normal")
@@ -181,6 +260,10 @@ def main() -> int:
         evaluate_node(args.node_id, full=args.full)
     elif args.cmd == "archive-all":
         print("archived", eg.archive_all_nodes(), "nodes")
+    elif args.cmd == "nodes":
+        print_nodes()
+    elif args.cmd == "rollback":
+        rollback_node(args.node_id, restart=args.restart)
     elif args.cmd == "auto":
         run_evolver_round(args.parent, args.kind, args.summary)
     else:

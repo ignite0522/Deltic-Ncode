@@ -43,11 +43,17 @@ class EvolutionAdapter:
 
     def evolver_prompt(self, memory: str, parent: dict, node_dir: Path) -> str:
         return (
-            "你是 Deltic-Ncode 的进化器 Agent。请基于进化图谱与记忆，对当前节点代码做"
-            "一个通用化、可泛化的改进（不要针对单道题过拟合）。\n\n"
+            "你是 Deltic-Ncode 的进化器 Agent。你可以修改整个仓库的所有代码、提示词、配置"
+            "（agent/、Ncode/ 源码、脚本、Dockerfile 等，不受限），目标是在评测中拿更高分。\n"
+            "硬性红线（违反直接拒绝，节点不发布）：\n"
+            "1. 禁止把任何题解/WP/具体 flag 或答案/题号/challenge ID/具体靶机端点或一次性 payload "
+            "写进代码、prompt、注释或文件名；不能针对某道已命名题目加特判。\n"
+            "2. 只做可泛化的通用能力提升：方法、工具体系、调度/重试、输出正确性、资源管理、提示词方法论。\n"
+            "3. 如果某个改动只能帮助一道具体的题，就不要改。\n"
+            "4. 改动限定在工作目录内，保持 git diff 整洁。\n\n"
             f"{memory}\n\n"
             f"当前父节点: {parent}\n工作目录: {node_dir}\n"
-            "修改完成后简要说明：观察到的问题、改动、为什么能泛化、运行了什么检查。")
+            "修改完成后简要说明：观察到的问题、改了什么、为什么能泛化、跑过什么检查。")
 
     def audit_memory(self, experience: str, guidance: str) -> tuple[str, str]:
         return experience, guidance
