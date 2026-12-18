@@ -65,6 +65,7 @@ def new_node(parent_id: int, kind: str, summary: str, name: str | None = None) -
     # base prompt for the evolver agent
     mem = eg.resident_memory()
     prompt = get_adapter().evolver_prompt(mem, parent, wt)
+    prompt += f"\n\n## 节点思路摘要（本轮方向）\n{summary}\n"
     (eg.RUN_LOCAL / f"evolution-prompt-{nid}.md").write_text(prompt, encoding="utf-8")
     ok, msg = eg.read_gate_ok(EVOLVER_ID)
     print(f"node #{nid} created worktree={wt} branch={branch}")
