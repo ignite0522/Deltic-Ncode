@@ -114,7 +114,14 @@ def sudo_pass() -> str:
         return os.environ.get("SUDO_PASS", "")
 
 
+def _root() -> bool:
+    return hasattr(os, "geteuid") and os.geteuid() == 0
+
+
 def sudo_sh(script: str) -> subprocess.CompletedProcess:
+    if _root():
+        return subprocess.run(["/bin/sh", "-c", script], text=True,
+                              capture_output=True, timeout=120)
     return subprocess.run(
         ["sudo", "-S", "/bin/sh", "-c", script],
         input=sudo_pass() + "\n", text=True, capture_output=True, timeout=120,
@@ -122,10 +129,15 @@ def sudo_sh(script: str) -> subprocess.CompletedProcess:
 
 
 def wg(cmd: str, conf: Path) -> None:
-    r = subprocess.run(
-        ["sudo", "-S", "/opt/homebrew/bin/wg-quick", cmd, str(conf)],
-        input=sudo_pass() + "\n", text=True, capture_output=True, timeout=120,
-    )
+    wgq = shutil.which("wg-quick") or "/usr/bin/wg-quick"
+    if _root():
+        cmdv = [wgq, cmd, str(conf)]
+        r = subprocess.run(cmdv, text=True, capture_output=True, timeout=120)
+    else:
+        r = subprocess.run(
+            ["sudo", "-S", wgq, cmd, str(conf)],
+            input=sudo_pass() + "\n", text=True, capture_output=True, timeout=120,
+        )
     if r.returncode != 0 and cmd == "up":
         raise RuntimeError(f"wg {cmd} failed: {r.stderr[:400]}")
 
