@@ -820,9 +820,9 @@ def spawn_ncode(ws: Path, sess: Path, run: str, prompt: str, hop: int = 0):
     env = os.environ.copy()
     env.update({
         "PI_OFFLINE": "1",
-        "PI_CODING_AGENT_DIR": str(ROOT / "agent/agent"),
+        "PI_CODING_AGENT_DIR": os.environ.get("NCODE_AGENT_DIR", str(ROOT / "agent/agent")),
         "PI_CODING_AGENT_SESSION_DIR": str(sess),
-        "NCODE_PROMPTS_DIR": str(ROOT / "agent/prompts"),
+        "NCODE_PROMPTS_DIR": os.environ.get("NCODE_PROMPTS_DIR", str(ROOT / "agent/prompts")),
         "NCODE_PROMPT_PROFILE": "ctfy",
         "NCODE_DEFAULT_WORKER_BACKEND": "pi",
         "NCODE_WORKER_BACKEND": "pi",

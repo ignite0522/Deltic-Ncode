@@ -172,9 +172,9 @@ def eval_one(node_dir: Path, task: dict, budget_min: int, slot: int) -> dict:
         env = os.environ.copy()
         env.update({
             "PI_OFFLINE": "1",
-            "PI_CODING_AGENT_DIR": str(node_dir / "agent" / "agent"),
+            "PI_CODING_AGENT_DIR": os.environ.get("NCODE_AGENT_DIR", str(node_dir / "agent" / "agent")),
             "PI_CODING_AGENT_SESSION_DIR": str(sess),
-            "NCODE_PROMPTS_DIR": str(node_dir / "agent" / "prompts"),
+            "NCODE_PROMPTS_DIR": os.environ.get("NCODE_PROMPTS_DIR", str(node_dir / "agent" / "prompts")),
             "NCODE_PROMPT_PROFILE": "ctfy",
             "NCODE_DEFAULT_WORKER_BACKEND": "pi",
             "NCODE_WORKER_BACKEND": "pi",
