@@ -1055,17 +1055,22 @@ def run_one_challenge(ch: dict) -> dict:
 
 # -------------------------------------------------------------- scheduler ----
 def pick_candidates(limits: int, active: dict[str, dict]) -> list[dict]:
+    only = os.environ.get("EVOLVE_ONLY", "").strip().lower()
+    wanted = [x.strip() for x in only.split(",") if x.strip()] if only else []
+    lim_rows = 2000 if wanted else limits * 3 + 8
     conn = db_connect()
     rows = conn.execute(
         "SELECT * FROM challenges WHERE status='active' AND solved=0 AND attempts<? "
         "AND id NOT IN (SELECT challenge_id FROM leases) "
         "ORDER BY CASE difficulty WHEN 'easy' THEN 0 WHEN 'medium' THEN 1 WHEN 'hard' THEN 2 ELSE 1 END, "
         "attempts ASC, COALESCE(last_run,0) ASC, RANDOM() LIMIT ?",
-        (MAX_ATTEMPTS, limits * 3 + 8)).fetchall()
+        (MAX_ATTEMPTS, lim_rows)).fetchall()
     conn.close()
     picked = []
     heavy_active = sum(1 for ch in active.values() if is_heavy(tags_of(ch)))
     for r in rows:
+        if wanted and not any(w in (r["name"] or "").lower() or w in (r["id"] or "").lower() for w in wanted):
+            continue
         if r["id"] in active:
             continue
         tags = tags_of(r)
