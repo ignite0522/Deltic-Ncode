@@ -458,7 +458,8 @@ def release_slot(slot: int) -> None:
 def create_ready_env(benchmark_id: str, cid: str):
     """Create a debug env; retry until we hold a unique subnet (item 3)."""
     last_err = None
-    for attempt in range(8):
+    max_attempts = int(os.environ.get("EVOLVE_ENV_RETRIES", "3"))
+    for attempt in range(max_attempts):
         try:
             r = bp.api("POST", "/v1/runs:debug",
                        {"benchmarkId": benchmark_id, "challengeId": cid}, timeout=300)

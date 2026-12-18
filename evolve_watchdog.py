@@ -249,6 +249,7 @@ def platform_health() -> None:
 
 
 def main() -> int:
+    global _CLEAN_LAST
     RUN_LOCAL.mkdir(parents=True, exist_ok=True)
     log(f"watchdog start (stale={STALE}s lease_stale={LEASE_STALE}s interval={INTERVAL}s)")
     while True:
